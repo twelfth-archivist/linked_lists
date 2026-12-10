@@ -1,0 +1,69 @@
+public class LinkedList<T> {
+    private Node<T> head;
+    public void removeFirst(){
+        head = head.getNext();
+    }
+    public void removeLast(){
+        Node<T> current = head;
+        while(!(current.getNext().equals(null))){
+            current = current.getNext();
+        }
+    }
+    public void remove(int index){
+
+    }
+    public void remove(T value){
+
+    }
+    public void addFirst(T value){
+        Node<T> add = new Node<T>(value, head);
+        head = add;
+    }
+    public void addLast(T value){
+        Node<T> add = new Node<T>(value, null);
+        Node<T> current = head;
+        while(!(current.getNext().equals(null))){
+            current = current.getNext();
+        }
+        current.setNext(add);
+    }
+    public void add(int index, T value){
+
+    }
+    public void set(int index, T value){
+        Node<T> current = head;
+        int i = 0;
+        while(!(current.getNext().equals(null))){
+            if(i == index){
+                current.setData(value);
+                return;
+            }
+            current = current.getNext();
+            i++;
+        }
+    }
+    public T get(int index){
+        Node<T> current = head;
+        int i = 0;
+        while(!(current.getNext().equals(null))){
+            if(i == index){
+                return current.getData();
+            }
+            current = current.getNext();
+            i++;
+        }
+        return null;
+    }
+    public int getIndex(T value){
+        Node<T> current = head;
+        int i = 0;
+        while(!(current.getNext().equals(null))){
+            if(current.getData().equals(value)){
+                return i;
+            }
+            current = current.getNext();
+            i++;
+        }
+        return -1;
+    }
+}
