@@ -3,9 +3,11 @@ public class LinkedListD<T> {
   private Node<T> tail;
   public void removeFirst(){
         head = head.getNext();
+        head.setPrev(null);
     }
     public void removeLast(){
         tail = tail.getPrev();
+        tail.setNext(null);
     }
     public void remove(int index){
         NodeS<T> current = head;
@@ -26,8 +28,9 @@ public class LinkedListD<T> {
         previous.setNext(current.getNext());
     }
     public void addFirst(T value){
-        NodeS<T> add = new Node<T>(value);
+        NodeD<T> add = new NodeD<T>(value);
         add.setNext(head);
+        head.setPrev(add);
         head = add;
     }
     public void addLast(T value){
