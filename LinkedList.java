@@ -48,7 +48,8 @@ public class LinkedList<T> {
             previous.getNext();
             i++;
         }
-        Node<T> add = new Node<T>(value, current);
+        Node<T> add = new Node<T>(value);
+        add.setNext(current);
         previous.setNext(add);
     }
     public void set(int index, T value){
