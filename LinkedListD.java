@@ -40,16 +40,16 @@ public class LinkedListD<T> {
         tail = add;
     }
     public void add(int index, T value){
-        NodeS<T> current = head.getNext();
-        NodeS<T> previous = head;
+        NodeD<T> current = head.getNext();
         while(i != index){
             current = current.getNext();
-            previous.getNext();
             i++;
         }
         NodeS<T> add = new Node<T>(value);
+        current.getPrev().setNext(add);
+        add.setPrev(current.getPrev());
+        current.setPrev(add);
         add.setNext(current);
-        previous.setNext(add);
     }
     public void set(int index, T value){
         NodeS<T> current = head;
