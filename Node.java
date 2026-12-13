@@ -1,20 +1,20 @@
-public class Node<T> {
+public class NodeS<T> {
     private T data;
-    private Node<T> next;
-    public Node(T nodeData){
+    private NodeS<T> next;
+    public NodeS(T nodeData){
         data = nodeData;
         next = null;
     }
     public T getData() {
         return data;
     }
-    public Node<T> getNext(){
+    public NodeS<T> getNext(){
         return next;
     }
     public void setData(T uData){
         data = uData;
     }
-    public void setNext(Node uNext){
+    public void setNext(NodeS uNext){
         next = uNext;
     }
 }
