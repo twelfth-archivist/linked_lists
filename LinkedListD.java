@@ -34,12 +34,10 @@ public class LinkedListD<T> {
         head = add;
     }
     public void addLast(T value){
-        NodeS<T> add = new Node<T>(value);
-        NodeS<T> current = head;
-        while(!(current.getNext().equals(null))){
-            current = current.getNext();
-        }
-        current.setNext(add);
+        NodeD<T> add = new NodeD<T>(value);
+        add.setPrev(tail);
+        tail.setNext(add);
+        tail = add;
     }
     public void add(int index, T value){
         NodeS<T> current = head.getNext();
