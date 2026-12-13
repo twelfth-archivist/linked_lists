@@ -1,16 +1,16 @@
-public class LinkedList<T> {
-    private Node<T> head;
+public class LinkedListS<T> {
+    private NodeS<T> head;
     public void removeFirst(){
         head = head.getNext();
     }
     public void removeLast(){
-        Node<T> current = head;
+        NodeS<T> current = head;
         while(!(current.getNext().equals(null))){
             current = current.getNext();
         }
     }
     public void remove(int index){
-        Node<T> current = head;
+        NodeS<T> current = head;
         int i = 0;
         while(i + 1 != index){
             current = current.getNext();
@@ -19,8 +19,8 @@ public class LinkedList<T> {
         current.setNext(current.getNext().getNext());
     }
     public void remove(T value){
-        Node<T> current = head.getNext();
-        Node<T> previous = head;
+        NodeS<T> current = head.getNext();
+        NodeS<T> previous = head;
         while(!(current.getNext().equals(null)) && !(current.getData().equals(value))){
             current = current.getNext();
             previous = previous.getNext();
@@ -28,32 +28,32 @@ public class LinkedList<T> {
         previous.setNext(current.getNext());
     }
     public void addFirst(T value){
-        Node<T> add = new Node<T>(value);
+        NodeS<T> add = new Node<T>(value);
         add.setNext(head);
         head = add;
     }
     public void addLast(T value){
-        Node<T> add = new Node<T>(value);
-        Node<T> current = head;
+        NodeS<T> add = new Node<T>(value);
+        NodeS<T> current = head;
         while(!(current.getNext().equals(null))){
             current = current.getNext();
         }
         current.setNext(add);
     }
     public void add(int index, T value){
-        Node<T> current = head.getNext();
-        Node<T> previous = head;
+        NodeS<T> current = head.getNext();
+        NodeS<T> previous = head;
         while(i != index){
             current = current.getNext();
             previous.getNext();
             i++;
         }
-        Node<T> add = new Node<T>(value);
+        NodeS<T> add = new Node<T>(value);
         add.setNext(current);
         previous.setNext(add);
     }
     public void set(int index, T value){
-        Node<T> current = head;
+        NodeS<T> current = head;
         int i = 0;
         while(!(current.getNext().equals(null))){
             if(i == index){
@@ -65,7 +65,7 @@ public class LinkedList<T> {
         }
     }
     public T get(int index){
-        Node<T> current = head;
+        NodeS<T> current = head;
         int i = 0;
         while(!(current.getNext().equals(null))){
             if(i == index){
@@ -77,7 +77,7 @@ public class LinkedList<T> {
         return null;
     }
     public int getIndex(T value){
-        Node<T> current = head;
+        NodeS<T> current = head;
         int i = 0;
         while(!(current.getNext().equals(null))){
             if(current.getData().equals(value)){
