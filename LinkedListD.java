@@ -10,22 +10,22 @@ public class LinkedListD<T> {
         tail.setNext(null);
     }
     public void remove(int index){
-        NodeS<T> current = head;
+        NodeD<T> current = head;
         int i = 0;
         while(i + 1 != index){
             current = current.getNext();
             i++;
         }
-        current.setNext(current.getNext().getNext());
+        current.getPrev().setNext(current.getNext());
+        current.getNext().setPrev(current.getPrev());
     }
     public void remove(T value){
-        NodeS<T> current = head.getNext();
-        NodeS<T> previous = head;
+        NodeD<T> current = head.getNext();
         while(!(current.getNext().equals(null)) && !(current.getData().equals(value))){
             current = current.getNext();
-            previous = previous.getNext();
         }
-        previous.setNext(current.getNext());
+        current.getPrev().setNext(current.getNext());
+        current.getNext().setPrev(current.getPrev());
     }
     public void addFirst(T value){
         NodeD<T> add = new NodeD<T>(value);
