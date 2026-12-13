@@ -40,7 +40,15 @@ public class LinkedList<T> {
         current.setNext(add);
     }
     public void add(int index, T value){
-
+        Node<T> current = head.getNext();
+        Node<T> previous = head;
+        while(i != index){
+            current = current.getNext();
+            previous.getNext();
+            i++;
+        }
+        Node<T> add = new Node<T>(value, current);
+        previous.setNext(add);
     }
     public void set(int index, T value){
         Node<T> current = head;
