@@ -1,6 +1,6 @@
 public class LinkedListD<T> {
   private NodeD<T> head;
-  private Node<T> tail;
+  private NodeD<T> tail;
   public void removeFirst(){
         head = head.getNext();
         head.setPrev(null);
@@ -45,14 +45,14 @@ public class LinkedListD<T> {
             current = current.getNext();
             i++;
         }
-        NodeS<T> add = new Node<T>(value);
+        NodeD<T> add = new Node<T>(value);
         current.getPrev().setNext(add);
         add.setPrev(current.getPrev());
         current.setPrev(add);
         add.setNext(current);
     }
     public void set(int index, T value){
-        NodeS<T> current = head;
+        NodeD<T> current = head;
         int i = 0;
         while(!(current.getNext().equals(null))){
             if(i == index){
@@ -64,7 +64,7 @@ public class LinkedListD<T> {
         }
     }
     public T get(int index){
-        NodeS<T> current = head;
+        NodeD<T> current = head;
         int i = 0;
         while(!(current.getNext().equals(null))){
             if(i == index){
@@ -76,7 +76,7 @@ public class LinkedListD<T> {
         return null;
     }
     public int getIndex(T value){
-        NodeS<T> current = head;
+        NodeD<T> current = head;
         int i = 0;
         while(!(current.getNext().equals(null))){
             if(current.getData().equals(value)){
