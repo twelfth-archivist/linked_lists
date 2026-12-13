@@ -28,11 +28,12 @@ public class LinkedList<T> {
         previous.setNext(current.getNext());
     }
     public void addFirst(T value){
-        Node<T> add = new Node<T>(value, head);
+        Node<T> add = new Node<T>(value);
+        add.setNext(head);
         head = add;
     }
     public void addLast(T value){
-        Node<T> add = new Node<T>(value, null);
+        Node<T> add = new Node<T>(value);
         Node<T> current = head;
         while(!(current.getNext().equals(null))){
             current = current.getNext();
