@@ -21,9 +21,11 @@ public class LinkedList<T> {
     public void remove(T value){
         Node<T> current = head.getNext();
         Node<T> previous = head;
-        while(!(current.getNext().equals(null)) && current.getData().equals(value)){
+        while(!(current.getNext().equals(null)) && !(current.getData().equals(value))){
             current = current.getNext();
+            previous = previous.getNext();
         }
+        previous.setNext(current.getNext());
     }
     public void addFirst(T value){
         Node<T> add = new Node<T>(value, head);
