@@ -1,9 +1,9 @@
 public class Node<T> {
     private T data;
     private Node<T> next;
-    public Node(T nodeData, Node<T> nextNode){
+    public Node(T nodeData){
         data = nodeData;
-        next = nextNode;
+        next = null;
     }
     public T getData() {
         return data;
