@@ -5,10 +5,7 @@ public class LinkedListD<T> {
         head = head.getNext();
     }
     public void removeLast(){
-        NodeS<T> current = head;
-        while(!(current.getNext().equals(null))){
-            current = current.getNext();
-        }
+        tail = tail.getPrev();
     }
     public void remove(int index){
         NodeS<T> current = head;
